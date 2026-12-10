@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iMS Signature Studio · IMS Tech Global</title>
+<link rel="icon" href="a/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, internal tool that feels like the brand.
+   IDEA: a signet press: you set your details, it stamps your signature.
+   COLOUR: deep navy header, light page, indigo for actions, coral only as the human accent.
+   TYPE: DM Sans, the brand face. LAYOUT: form left, live signature right, stacks on phones. */
+:root{--navy:#070A18;--deep:#0B1030;--indigo:#5252EA;--soft:#9EA2FF;--coral:#FF8A5B;--ink:#141A3A;--slate:#4F587F;--light:#F6F7FF;--line:#E1E4F8;--white:#fff;--ok:#1F9D6B;--err:#C2384D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--light);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,'Segoe UI',Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--indigo)}
+button,input{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:radial-gradient(ellipse 60% 140% at 0% 0%,rgba(82,82,234,.55),rgba(82,82,234,0) 70%),linear-gradient(100deg,var(--deep),var(--navy) 65%,#140F1E);color:#fff;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-40px;bottom:-90px;width:300px;height:310px;background:url(a/mark.png) no-repeat center/contain;opacity:.07}
+.top .wrap{padding-top:28px;padding-bottom:44px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:26px;width:auto;display:block}
+.brand span{color:var(--soft);font-size:14px;border-left:1px solid #2A3170;padding-left:14px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:34px 0 12px;letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--soft)}
+.lede{max-width:640px;color:#C9CCF5;margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:8px;font-size:14px;color:#DADCF7;background:rgba(255,255,255,.06);border:1px solid #2A3170;border-radius:99px;padding:6px 14px 6px 6px}
+.steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--indigo);color:#fff;font-size:12px}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><img src="a/logo-on-dark.png" alt="IMS Tech Global"><span>Signature Studio</span></div>
+  <h1>Your IMS email signature,<br><em>ready in two minutes.</em></h1>
+  <p class="lede">Add your photo and details, check the preview, then copy your signature into Outlook. Every signature uses the same approved design, so the whole team looks like one company.</p>
+  <ol class="steps"><li><b>1</b>Photo</li><li><b>2</b>Details</li><li><b>3</b>Create &amp; install</li></ol>
+ </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;margin-top:-22px;padding-bottom:56px;position:relative;z-index:2}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card+.card{margin-top:16px}
+.card h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.card h2 b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--light);color:var(--indigo);font-size:13px;border:1px solid var(--line)}
+.hint{color:var(--slate);font-size:14px;margin:0 0 16px}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+label small{color:var(--slate);font-weight:400}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=password]{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(82,82,234,.18)}
+input.bad{border-color:var(--err)}
+.err{color:var(--err);font-size:13px;min-height:0;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--indigo);background:var(--indigo);color:#fff;font-weight:700;cursor:pointer;transition:filter .15s,transform .05s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.drop:focus-visible{outline:3px solid rgba(82,82,234,.45);outline-offset:2px}
+.btn.ghost{background:#fff;color:var(--indigo)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;filter:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+<main class="wrap grid">
+ <section>
+
+<style>
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:1.5px dashed #C9CDEE;border-radius:12px;padding:22px;cursor:pointer;background:var(--light);color:var(--slate);font-size:14px;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--indigo);background:#EEF0FF}
+.drop strong{color:var(--ink);font-size:15px}
+.crop{display:none;gap:18px;align-items:center;margin-top:4px}
+.crop.on{display:flex;flex-wrap:wrap}
+.stage{position:relative;width:200px;height:200px;border-radius:14px;overflow:hidden;background:#EDEFF8;touch-action:none;cursor:grab;flex:none;box-shadow:0 0 0 1px var(--line)}
+.stage:active{cursor:grabbing}
+.stage canvas{display:block;width:200px;height:200px}
+.ctl{flex:1;min-width:160px}
+.ctl p{margin:0 0 8px;font-size:14px;color:var(--slate)}
+input[type=range]{width:100%;accent-color:var(--indigo);height:28px}
+</style>
+  <div class="card" id="c-photo">
+   <h2><b>1</b>Your photo</h2>
+   <p class="hint">A clear, front-facing headshot works best. You can drag and zoom to fit.</p>
+   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a photo">
+    <strong>Choose a photo</strong><span>or drop it here · JPG or PNG</span>
+   </div>
+   <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+   <div class="crop" id="crop">
+    <div class="stage" id="stage"><canvas id="cv" width="400" height="400"></canvas></div>
+    <div class="ctl">
+     <p>Drag the photo to move it. Keep your face centred, with your shoulders showing.</p>
+     <label for="zoom" style="margin-top:0">Zoom</label>
+     <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+     <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" id="change">Change photo</button></div>
+    </div>
+   </div>
+   <div class="err" id="e-photo"></div>
+  </div>
+
+  <div class="card" id="c-details">
+   <h2><b>2</b>Your details</h2>
+   <p class="hint">Exactly as they should appear to the people you email.</p>
+   <label for="f-name">Full name</label>
+   <input type="text" id="f-name" autocomplete="name" placeholder="e.g. Mahmudul Hasan Pias" maxlength="40">
+   <div class="err" id="e-name"></div>
+   <label for="f-title">Job title</label>
+   <input type="text" id="f-title" autocomplete="organization-title" placeholder="e.g. Head of Design" maxlength="50">
+   <div class="err" id="e-title"></div>
+   <label for="f-phone">Mobile number <small>with country code</small></label>
+   <input type="tel" id="f-phone" autocomplete="tel" placeholder="e.g. +44 7700 900123" maxlength="24">
+   <div class="err" id="e-phone"></div>
+   <label for="f-email">Work email</label>
+   <input type="email" id="f-email" autocomplete="email" placeholder="name@imssystems.tech" maxlength="80">
+   <div class="err" id="e-email"></div>
+   <label for="f-book">Microsoft Bookings link <small>optional</small></label>
+   <input type="url" id="f-book" placeholder="https://outlook.office.com/bookwithme/…" maxlength="300">
+   <div class="err" id="e-book"></div>
+   <p class="hint" style="margin:6px 0 0;font-size:13px">No Bookings page? Leave it empty. "Book a meeting" will open an email to you instead. To get a link: open <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener">outlook.office.com/bookwithme</a> → Share → Copy link.</p>
+  </div>
+ </section>
+
+<style>
+.side{position:sticky;top:16px;align-self:start}
+@media(max-width:980px){.side{position:static}}
+.pv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pv-head h2{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:8px 14px;min-height:38px;cursor:pointer;color:var(--slate);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.frame{border-radius:12px;border:1px solid var(--line);overflow:hidden;transition:background .2s}
+.frame.dark{background:#1F1F1F;border-color:#333}
+.frame.light{background:#fff}
+.scaler{padding:24px;overflow:hidden}
+#pv{transform-origin:0 0;width:600px}
+.note{font-size:13px;color:var(--slate);margin:10px 2px 0}
+.meter{font-size:12px;color:var(--slate)}
+.meter b{color:var(--ok)}
+</style>
+ <aside class="side">
+  <div class="card">
+   <div class="pv-head">
+    <h2>Live preview</h2>
+    <div class="seg" role="group" aria-label="Preview background">
+     <button type="button" id="m-light" aria-pressed="true">Light</button><button type="button" id="m-dark" aria-pressed="false">Dark mode</button>
+    </div>
+   </div>
+   <div class="frame light" id="frame"><div class="scaler" id="scaler"><div id="pv"></div></div></div>
+   <p class="note">This is exactly what people will see under your emails. <span class="meter" id="meter"></span></p>
+  </div>
+
+<style>
+.create .row{margin-top:16px}
+.status{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.status li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--slate)}
+.status i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px}
+.status li.run i{border-color:var(--indigo);border-top-color:transparent;animation:spin .8s linear infinite}
+.status li.done{color:var(--ink)}.status li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.status li.fail{color:var(--err)}.status li.fail i{background:var(--err);border-color:var(--err);color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done-box{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.done-box.on{display:block}
+.done-box h3{margin:0 0 6px;font-size:18px}
+.toast{font-size:14px;color:var(--ok);font-weight:500;min-height:22px;margin-top:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin-top:10px;background:#fff}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+details ol{margin:0 0 14px;padding-left:20px;color:var(--slate);font-size:14px}
+details li{margin:4px 0}
+kbd{font:600 12px/1 'DM Sans',sans-serif;background:var(--light);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;color:var(--ink)}
+.fallback{display:none;margin-top:12px;font-size:14px;color:var(--slate)}
+.fallback.on{display:block}
+</style>
+  <div class="card create" id="c-create">
+   <h2><b>3</b>Create &amp; install</h2>
+   <p class="hint">Your photo is saved online so it shows in everyone's inbox. Use the access code you received with this link.</p>
+   <label for="f-code">Access code</label>
+   <input type="password" id="f-code" autocomplete="off" placeholder="From the message with this link" maxlength="60">
+   <div class="err" id="e-code"></div>
+   <div class="row"><button class="btn" type="button" id="go">Create my signature</button></div>
+   <ul class="status" id="status" hidden>
+    <li id="s1"><i></i>Saving your photo</li>
+    <li id="s2"><i></i>Publishing it online (usually under a minute)</li>
+    <li id="s3"><i></i>Signature ready</li>
+   </ul>
+   <div class="fallback" id="fallback"></div>
+
+   <div class="done-box" id="done">
+    <h3>Your signature is ready</h3>
+    <p class="hint">Copy it, then paste it into Outlook. You can also download it to keep.</p>
+    <div class="row">
+     <button class="btn" type="button" id="copy">Copy signature</button>
+     <button class="btn ghost" type="button" id="dl">Download .html</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <details open>
+     <summary>New Outlook &amp; Outlook on the web</summary>
+     <ol>
+      <li>Click <b>Copy signature</b> above.</li>
+      <li>In Outlook open <b>Settings → Accounts → Signatures → New signature</b>.</li>
+      <li>Name it "IMS Signature" and paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+      <li>Choose it for <b>New messages</b> and <b>Replies/forwards</b>, then <b>Save</b>.</li>
+      <li>Send yourself a test email.</li>
+     </ol>
+    </details>
+    <details>
+     <summary>Classic Outlook (Windows app)</summary>
+     <ol>
+      <li>Click <b>Copy signature</b> above.</li>
+      <li>Go to <b>File → Options → Mail → Signatures → New</b>, name it "IMS Signature".</li>
+      <li>Paste into the editor with <kbd>Ctrl</kbd> + <kbd>V</kbd>, set it as default, then <b>OK</b>.</li>
+      <li>If pictures don't show for you, click "Download pictures" once in a received email.</li>
+     </ol>
+    </details>
+   </div>
+  </div>
+ </aside>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);background:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:18px;padding-bottom:18px;font-size:13px;color:var(--slate)}
+</style>
+<footer><div class="wrap"><span>iMS Signature Studio · IMS Tech Global · Technology for global impact. Built around people.</span><a href="https://www.imstechglobal.com/Privacy.dc.html" target="_blank" rel="noopener">Privacy notice</a></div></footer>
+
+<script src="sig.js"></script>
+<script>
+{
+/* ---- Settings ---- */
+const HELPER_URL = ""; // Google Apps Script web app URL (ends with /exec)
+
+const $ = id => document.getElementById(id);
+const S = window.IMSSig;
+const state = { img: null, zoom: 1, x: 0, y: 0, photoData: null, final: null };
+
+/* ---------- photo cropper ---------- */
+const cv = $('cv'), ctx = cv.getContext('2d'), stage = $('stage');
+const OUT = 232, R_OUT = 16; // output size and corner radius (shows as 116px with 8px corners)
+
+function base() { // scale that makes the photo just cover the square
+  const im = state.img; return Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight);
+}
+function clamp() {
+  const im = state.img, s = base() * state.zoom;
+  const w = im.naturalWidth * s, h = im.naturalHeight * s;
+  state.x = Math.min(0, Math.max(cv.width - w, state.x));
+  state.y = Math.min(0, Math.max(cv.height - h, state.y));
+}
+function drawTo(c, size, radius) {
+  const g = c.getContext('2d'), k = size / cv.width, im = state.img, s = base() * state.zoom * k;
+  g.clearRect(0, 0, size, size); g.save();
+  if (radius) { g.beginPath(); g.roundRect(0, 0, size, size, radius); g.clip(); }
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(im, state.x * k, state.y * k, im.naturalWidth * s, im.naturalHeight * s);
+  g.restore();
+}
+function render() {
+  if (!state.img) return;
+  clamp(); drawTo(cv, cv.width, 0);
+  const out = document.createElement('canvas'); out.width = out.height = OUT;
+  drawTo(out, OUT, R_OUT);
+  state.photoData = out.toDataURL('image/png');
+  preview();
+}
+function loadFile(f) {
+  $('e-photo').textContent = '';
+  if (!f || !/^image\//.test(f.type)) { $('e-photo').textContent = 'Please choose a JPG or PNG image.'; return; }
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    state.img = im; state.zoom = 1; $('zoom').value = 1;
+    const s = base(); // centre horizontally, favour the top (faces sit high in most headshots)
+    state.x = (cv.width - im.naturalWidth * s) / 2;
+    state.y = Math.min(0, (cv.height - im.naturalHeight * s) * 0.25);
+    $('drop').style.display = 'none'; $('crop').classList.add('on');
+    render(); invalidate();
+  };
+  im.onerror = () => { $('e-photo').textContent = 'That image could not be opened. Try another file.'; };
+  im.src = url;
+}
+$('drop').onclick = () => $('file').click();
+$('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
+$('change').onclick = () => $('file').click();
+$('file').onchange = e => loadFile(e.target.files[0]);
+['dragenter', 'dragover'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+
+let drag = null;
+stage.addEventListener('pointerdown', e => { if (!state.img) return; drag = { x: e.clientX, y: e.clientY, sx: state.x, sy: state.y }; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => {
+  if (!drag) return; const k = cv.width / stage.clientWidth;
+  state.x = drag.sx + (e.clientX - drag.x) * k; state.y = drag.sy + (e.clientY - drag.y) * k; render();
+});
+stage.addEventListener('pointerup', () => { drag = null; invalidate(); });
+stage.addEventListener('wheel', e => { if (!state.img) return; e.preventDefault(); setZoom(state.zoom * (e.deltaY < 0 ? 1.05 : 0.95)); }, { passive: false });
+function setZoom(z) {
+  const old = base() * state.zoom; z = Math.min(3, Math.max(1, z));
+  const cx = cv.width / 2, cy = cv.height / 2, nw = base() * z; // zoom around the centre
+  state.x = cx - (cx - state.x) * nw / old; state.y = cy - (cy - state.y) * nw / old;
+  state.zoom = z; $('zoom').value = z; render(); invalidate();
+}
+$('zoom').oninput = e => setZoom(+e.target.value);
+
+/* ---------- form + preview ---------- */
+const PLACE = { name: 'Your Name', title: 'Your job title', phone: '+44 0000 000000', email: 'name@imssystems.tech' };
+const val = id => $(id).value.trim();
+function person(photoUrl) {
+  return {
+    name: val('f-name') || PLACE.name, title: val('f-title') || PLACE.title, company: 'IMS Tech Global',
+    phone: val('f-phone') || PLACE.phone, email: (val('f-email') || PLACE.email).toLowerCase(),
+    booking: val('f-book'), photoUrl: photoUrl || state.photoData || 'a/mark.png'
+  };
+}
+function preview() {
+  const html = S.build(person());
+  $('pv').innerHTML = html; // built from escaped values inside sig.js
+  fit();
+  const real = S.build(person(S.BASE + 'p/' + (S.slugOf(val('f-email')) || 'name') + '.png?v=0000000000'));
+  $('meter').innerHTML = 'Size: <b>' + real.length.toLocaleString() + '</b> of ' + S.LIMIT.toLocaleString() + ' characters Outlook allows.';
+}
+function fit() {
+  const w = $('scaler').clientWidth - 48, k = Math.min(1, w / 600);
+  $('pv').style.transform = 'scale(' + k + ')'; $('scaler').style.height = ($('pv').offsetHeight * k + 48) + 'px';
+}
+const ro = new ResizeObserver(fit); ro.observe($('scaler'));
+['f-name', 'f-title', 'f-phone', 'f-email', 'f-book'].forEach(id => $(id).addEventListener('input', () => { $(id).classList.remove('bad'); $('e-' + id.slice(2)).textContent = ''; preview(); invalidate(); }));
+function mode(dark) {
+  $('frame').className = 'frame ' + (dark ? 'dark' : 'light');
+  $('m-dark').setAttribute('aria-pressed', dark); $('m-light').setAttribute('aria-pressed', !dark);
+}
+$('m-light').onclick = () => mode(false); $('m-dark').onclick = () => mode(true);
+
+/* ---------- validation ---------- */
+function check() {
+  let ok = true;
+  const bad = (id, msg) => { ok = false; $(id).classList.add('bad'); $('e-' + id.slice(2)).textContent = msg; };
+  if (!state.photoData) { ok = false; $('e-photo').textContent = 'Please add your photo.'; }
+  if (val('f-name').length < 3) bad('f-name', 'Please enter your full name.');
+  if (val('f-title').length < 2) bad('f-title', 'Please enter your job title.');
+  if (!/^\+?[\d\s()-]{7,}$/.test(val('f-phone'))) bad('f-phone', 'Please enter your mobile number with country code, e.g. +44 7700 900123.');
+  if (!/^[a-z0-9._%+-]+@imssystems\.tech$/i.test(val('f-email'))) bad('f-email', 'Please use your @imssystems.tech email address.');
+  if (val('f-book') && !/^https:\/\/\S+$/.test(val('f-book'))) bad('f-book', 'This should be a full link starting with https://');
+  if (!val('f-code')) bad('f-code', 'Please enter the access code.');
+  if (!ok) { const first = document.querySelector('.bad') || $('c-photo'); first.scrollIntoView({ block: 'center' }); }
+  return ok;
+}
+
+/* ---------- create: upload photo, wait for it online, build signature ---------- */
+function step(id, cls) { $(id).className = cls; $(id).querySelector('i').textContent = cls === 'done' ? '✓' : cls === 'fail' ? '!' : ''; }
+function invalidate() { if (state.final) { state.final = null; $('done').classList.remove('on'); $('status').hidden = true; } }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function imageLive(url) {
+  return new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth > 0); i.onerror = () => res(false); i.src = url + '&t=' + Date.now(); });
+}
+async function create() {
+  if (!check()) return;
+  $('go').disabled = true; $('fallback').classList.remove('on'); $('done').classList.remove('on');
+  $('status').hidden = false; step('s1', 'run'); step('s2', ''); step('s3', '');
+  try {
+    if (!HELPER_URL) throw new Error('The photo helper is not connected yet. Please tell the Studio owner.');
+    const r = await fetch(HELPER_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ code: val('f-code'), email: val('f-email').toLowerCase(), name: val('f-name'), photo: state.photoData })
+    });
+    const res = await r.json();
+    if (!res.ok) {
+      if (/access code/i.test(res.error)) { $('f-code').classList.add('bad'); $('e-code').textContent = res.error; }
+      throw new Error(res.error || 'The photo could not be saved.');
+    }
+    step('s1', 'done'); step('s2', 'run');
+    const url = S.BASE + res.path + '?v=' + Math.floor(Date.now() / 1000);
+    let live = false;
+    for (let i = 0; i < 60 && !live; i++) { live = await imageLive(url); if (!live) await sleep(5000); }
+    if (!live) throw new Error('Your photo was saved but is taking longer than usual to go online. Wait a few minutes, then click "Create my signature" again.');
+    step('s2', 'done'); step('s3', 'done');
+    const p = person(url);
+    state.final = { p, sig: S.build(p), page: S.page(p) };
+    $('pv').innerHTML = state.final.sig; fit();
+    $('done').classList.add('on'); $('done').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (e) {
+    ['s1', 's2', 's3'].forEach(s => { if ($(s).className === 'run') step(s, 'fail'); });
+    $('fallback').classList.add('on');
+    $('fallback').innerHTML = '';
+    const m = document.createElement('p'); m.style.margin = '0'; m.textContent = e.message; $('fallback').appendChild(m);
+  } finally { $('go').disabled = false; }
+}
+$('go').onclick = create;
+
+/* ---------- copy + download ---------- */
+async function copySig() {
+  if (!state.final) return;
+  const html = state.final.sig;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html], { type: 'text/html' }),
+      'text/plain': new Blob([state.final.p.name + ' · ' + state.final.p.title + ' · IMS Tech Global'], { type: 'text/plain' })
+    })]);
+  } catch (_) { // older browsers: select the rendered preview and copy it
+    const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('pv'));
+    sel.removeAllRanges(); sel.addRange(rg); document.execCommand('copy'); sel.removeAllRanges();
+  }
+  $('toast').textContent = 'Copied. Now paste it into Outlook (Ctrl + V).';
+  setTimeout(() => { $('toast').textContent = ''; }, 6000);
+}
+$('copy').onclick = copySig;
+$('dl').onclick = () => {
+  if (!state.final) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([state.final.page], { type: 'text/html' }));
+  a.download = state.final.p.name.replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, ' ') + ' - IMS Signature.html';
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+preview();
+}
+</script>
+</body>
+</html>
