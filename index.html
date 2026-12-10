@@ -48,7 +48,7 @@ h1{font-size:clamp(30px,3.6vw,42px);line-height:1.1;letter-spacing:-.02em;margin
 .card h2 b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--light);color:var(--indigo);font-size:12px;border:1px solid var(--line)}
 .hint{color:var(--slate);font-size:14px;margin:6px 0 20px}
 .field+.field{margin-top:16px}
-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:500;margin:0 0 6px}
+label{display:flex;align-items:baseline;gap:6px;font-size:14px;font-weight:500;margin:0 0 6px}
 label small{color:var(--slate);font-weight:400;font-size:13px}
 label small.opt{color:#147A52;font-weight:500}
 input[type=text],input[type=email],input[type=tel],input[type=url]{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
@@ -128,6 +128,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .vid .chips em{font-style:normal;color:#5C64A8}
 .vid .play{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:clamp(52px,6vw,68px);aspect-ratio:1;border-radius:50%;background:var(--indigo);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(82,82,234,.18)}
 .vid .dur{position:absolute;right:7%;bottom:7%;font-size:12px;color:#C9CCF5}
+.nudge{display:flex;align-items:center;gap:16px;width:100%;margin:6px 0 16px;padding:12px;border:1px solid #CFD2FA;border-radius:14px;background:#F1F2FF;cursor:pointer;text-align:left;color:var(--ink);transition:border-color .15s,background .15s}
+@media(max-width:480px){.nudge{gap:12px}.nudge .mini{width:104px}.nudge span.t{font-size:12.5px}}
+.nudge:hover{border-color:var(--indigo);background:#ECEEFF}
+.nudge:focus-visible{outline:3px solid rgba(82,82,234,.4);outline-offset:2px}
+.nudge .mini{position:relative;flex:none;width:136px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse 80% 100% at 100% 0%,rgba(82,82,234,.5),rgba(82,82,234,0) 70%),#0B1030;display:grid;place-items:center}
+.nudge .mini i{width:34px;height:34px;border-radius:50%;background:var(--indigo);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(82,82,234,.2)}
+.nudge .mini em{position:absolute;right:6px;bottom:4px;font-style:normal;font-size:10px;color:#C9CCF5}
+.nudge .mini u{position:absolute;left:8px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
+.nudge strong{display:block;font-size:15px;line-height:1.3}
+.nudge span.t{display:block;font-size:13px;color:var(--slate);margin-top:3px}
+.nudge span.go{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--indigo)}
+@media (prefers-reduced-motion:no-preference){.done-box.on .nudge{animation:glow 1.6s ease-out .4s 2}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(82,82,234,.35)}100%{box-shadow:0 0 0 12px rgba(82,82,234,0)}}
+.inplayer{margin:6px 0 16px}
 .player{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0B1030}
 .soon{font-size:13px;color:var(--slate);margin:10px 0 0;min-height:20px}
 .draft{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--ink);color:#fff;font-size:12px;font-weight:500;border-radius:99px;padding:6px 12px;opacity:.85}
@@ -179,11 +193,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
    <div class="field"><label for="f-platform">Platform</label>
     <input type="text" id="f-platform" value="IMS Tech Global" maxlength="50"><div class="err" id="e-platform"></div>
     <p class="sub">Filled in for you. Change it only if you work for a specific platform.</p></div>
-   <div class="field"><label for="f-phone">Mobile number <small>with country code</small></label>
+   <div class="field"><label for="f-phone">Mobile number</label>
     <input type="tel" id="f-phone" autocomplete="tel" placeholder="e.g. +44 0000 000000" maxlength="24"><div class="err" id="e-phone"></div></div>
    <div class="field"><label for="f-email">Work email</label>
     <input type="email" id="f-email" autocomplete="email" placeholder="name@imssystems.tech" maxlength="80"><div class="err" id="e-email"></div></div>
-   <div class="field"><label for="f-book">Meeting booking link <small class="opt">(optional)</small></label>
+   <div class="field"><label for="f-book">Meeting booking link <small class="opt">(Optional)</small></label>
     <input type="url" id="f-book" placeholder="https://…" maxlength="300"><div class="err" id="e-book"></div>
     <p class="sub">No Bookings page? Leave it empty. "Book a meeting" will open an email to you instead. To get a link: open <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener">outlook.office.com/bookwithme</a> → Share → Copy link.</p></div>
   </section>
@@ -215,7 +229,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
      <button class="btn ghost" type="button" id="dl">Download .html</button>
     </div>
     <div class="toast" id="toast" role="status"></div>
-    <p class="sub" style="margin:0 0 12px">Prefer to watch? <a href="#c-video">Watch the 54-second video</a>.</p>
+    <button class="nudge" type="button" id="nudge" aria-label="Play the 54-second video: how to add your signature in Outlook">
+     <span class="mini"><u></u><i><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i><em>0:54</em></span>
+     <span><strong>Next: add it to Outlook</strong><span class="t">Not sure how? Watch this 54-second video. It shows every step, with captions.</span><span class="go">Play video →</span></span>
+    </button>
     <details open>
      <summary>New Outlook &amp; Outlook on the web</summary>
      <ol>
@@ -372,7 +389,7 @@ function check() {
   if (val('f-name').length < 3) bad('f-name', 'Please enter your full name.');
   if (val('f-title').length < 2) bad('f-title', 'Please enter your job title.');
   if (val('f-platform').length < 2) bad('f-platform', 'Please enter a platform, e.g. IMS Tech Global.');
-  if (!/^\+?[\d\s()-]{7,}$/.test(val('f-phone'))) bad('f-phone', 'Please enter your mobile number with country code, e.g. +44 0000 000000.');
+  if ((val('f-phone').match(/\d/g) || []).length < 6) bad('f-phone', 'Please enter your mobile number.');
   if (!/^[a-z0-9._%+-]+@imssystems\.tech$/i.test(val('f-email'))) bad('f-email', 'Please use your @imssystems.tech email address.');
   if (val('f-book') && !/^https:\/\/\S+$/.test(val('f-book'))) bad('f-book', 'This should be a full link starting with https://');
   if (!ok) (document.querySelector('.bad') || $('c-photo')).scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -381,7 +398,7 @@ function check() {
 
 /* ---------- create: upload photo, wait until it is online, build signature ---------- */
 function step(id, cls) { $(id).className = cls; $(id).querySelector('i').textContent = cls === 'done' ? '✓' : cls === 'fail' ? '!' : ''; }
-function invalidate() { if (state.final) { state.final = null; $('done').classList.remove('on'); $('status').hidden = true; } }
+function invalidate() { if (state.final) { state.final = null; $('done').classList.remove('on'); $('status').hidden = true; const ip = document.querySelector('.inplayer'); if (ip) ip.replaceWith(NUDGE); } }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const imageLive = url => new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth > 0); i.onerror = () => res(false); i.src = url + '&t=' + Date.now(); });
 async function create() {
@@ -417,6 +434,17 @@ async function create() {
   } finally { $('go').disabled = !DRAFT && !KEY; }
 }
 $('go').onclick = create;
+function playerEl() {
+  const v = document.createElement('video');
+  v.src = VIDEO_URL; v.controls = true; v.autoplay = true; v.playsInline = true; v.className = 'player';
+  v.setAttribute('aria-label', 'Video: how to add your IMS signature in Outlook');
+  return v;
+}
+const NUDGE = $('nudge');
+NUDGE.onclick = () => {
+  const box = document.createElement('div'); box.className = 'inplayer';
+  const v = playerEl(); box.appendChild(v); NUDGE.replaceWith(box); v.focus(); v.play().catch(() => {});
+};
 $('vid').onclick = () => {
   if (!VIDEO_URL) { $('soon').textContent = 'The video is coming soon. For now, follow the steps under "Create & install".'; return; }
   const v = document.createElement('video');
