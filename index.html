@@ -129,9 +129,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .vid .play{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:clamp(52px,6vw,68px);aspect-ratio:1;border-radius:50%;background:var(--indigo);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(82,82,234,.18)}
 .vid .dur{position:absolute;right:7%;bottom:7%;font-size:12px;color:#C9CCF5}
 .player{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0B1030}
-.watch{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:500;text-decoration:none}
-.watch b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--indigo)}
-.watch:hover span{text-decoration:underline}
 .soon{font-size:13px;color:var(--slate);margin:10px 0 0;min-height:20px}
 .draft{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--ink);color:#fff;font-size:12px;font-weight:500;border-radius:99px;padding:6px 12px;opacity:.85}
 </style>
@@ -148,7 +145,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  <h1>Your email signature, in two minutes.</h1>
  <p class="lede">Add a photo and your details. We'll turn them into the official IMS signature, ready to paste into Outlook.</p>
  <ol class="flow"><li><b>1</b>Add photo</li><li><b>2</b>Fill details</li><li><b>3</b>Copy to Outlook</li></ol>
- <a class="watch" href="#c-video" id="watch"><b><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></b><span>New to this? Watch the 54-second guide</span></a>
 </div></section>
 
 <main class="wrap grid">
@@ -189,7 +185,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <input type="email" id="f-email" autocomplete="email" placeholder="name@imssystems.tech" maxlength="80"><div class="err" id="e-email"></div></div>
    <div class="field"><label for="f-book">Meeting booking link <small class="opt">(optional)</small></label>
     <input type="url" id="f-book" placeholder="https://…" maxlength="300"><div class="err" id="e-book"></div>
-    <p class="sub">Have a page where people can pick a time to meet you? Paste its link here. If you don't have one, leave it empty and "Book a meeting" will open an email to you instead.</p></div>
+    <p class="sub">No Bookings page? Leave it empty. "Book a meeting" will open an email to you instead. To get a link: open <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener">outlook.office.com/bookwithme</a> → Share → Copy link.</p></div>
   </section>
  </div>
 
@@ -429,7 +425,7 @@ $('vid').onclick = () => {
   $('vid').replaceWith(v); v.focus();
   v.play().catch(() => {});
 };
-$('watch').onclick = e => { e.preventDefault(); $('c-video').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('vid') && $('vid').focus({ preventScroll: true }), 500); };
+
 
 /* ---------- copy + download ---------- */
 $('copy').onclick = async () => {
