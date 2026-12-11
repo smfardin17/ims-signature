@@ -2,6 +2,7 @@
    Kept compact on purpose: new Outlook / Outlook on the web cut signatures at about 8,192 characters. */
 (function (root) {
   var BASE = "https://smfardin17.github.io/ims-signature/";
+  var TILE_V = "2"; // raise this after replacing a business icon, so browsers and mail apps fetch the new one
   var F = "font-family:'Segoe UI',Arial,sans-serif;";
   var INK = "#141A3A", SLATE = "#4F587F", INDIGO = "#5252EA", LINE = "#E1E4F8";
   var SITE = "https://www.imstechglobal.com";
@@ -35,7 +36,7 @@
         continue;
       }
       var last = i === BIZ.length - 1;
-      var img = '<img src="' + BASE + 'a/t/' + b[0] + '.png" width="28" height="28" alt="' + b[1] +
+      var img = '<img src="' + BASE + 'a/t/' + b[0] + '.png?v=' + TILE_V + '" width="28" height="28" alt="' + b[1] +
         '" title="' + b[1] + '" style="display:block;border:0;border-radius:6px">';
       if (b[2]) img = '<a href="' + b[2] + '" style="display:block;border-radius:6px">' + img + '</a>';
       out += '<td style="padding-right:' + (last ? 0 : 6) + 'px">' + img + '</td>';
