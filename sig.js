@@ -47,8 +47,8 @@
   function build(p) {
     var name = esc(p.name), title = esc(p.title), company = esc(p.company || "IMS Tech Global");
     var phone = esc(p.phone), email = esc(p.email);
-    var booking = p.booking && /^https:\/\//.test(p.booking) ? esc(p.booking)
-      : "mailto:" + email + "?subject=Meeting%20request";
+    // "Book a meeting" appears only when the person gives a booking link
+    var booking = p.booking && /^https:\/\//.test(p.booking) ? esc(p.booking) : "";
     var t = F + "font-size:13px;line-height:22px;color:" + SLATE;
     var lab = F + "font-size:12px;line-height:22px;font-weight:700;color:" + INK + ";padding-right:8px";
     var link = 'style="color:' + SLATE + ';text-decoration:none"';
@@ -64,8 +64,9 @@
 '<tr><td valign="top" style="' + lab + '">E</td><td style="' + t + '"><a href="mailto:' + email + '" ' + link + '>' + email + '</a></td></tr>' +
 '<tr><td valign="top" style="' + lab + '">A</td><td style="' + t + '">The HIVE, Spindles Town Centre,<br>Oldham, OL1 1HD</td></tr>' +
 '</table><div style="' + F + 'font-size:13px;line-height:22px;padding-top:12px;color:' + LINE + '">' +
-  '<a href="' + SITE + '" ' + strong + '>imstechglobal.com</a>&nbsp;&nbsp;|&nbsp;&nbsp;' +
-  '<a href="' + booking + '" ' + strong + '>Book a meeting&nbsp;&rarr;</a></div></td></tr>' +
+  '<a href="' + SITE + '" ' + strong + '>imstechglobal.com</a>' +
+  (booking ? '&nbsp;&nbsp;|&nbsp;&nbsp;<a href="' + booking + '" ' + strong + '>Book a meeting&nbsp;&rarr;</a>' : '') +
+  '</div></td></tr>' +
 '<tr><td valign="bottom" style="padding-top:20px">' +
   '<div style="' + F + 'font-size:22px;line-height:26px;font-weight:700;color:' + INK + '">' + name + '</div>' +
   '<div style="' + F + 'font-size:13px;line-height:19px;color:' + SLATE + ';padding-top:4px">' + title + '<br>' + company + '</div></td>' +
