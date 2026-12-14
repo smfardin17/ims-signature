@@ -48,8 +48,11 @@
   function build(p) {
     var name = esc(p.name), title = esc(p.title), company = esc(p.company || "IMS Tech Global");
     var phone = esc(p.phone), email = esc(p.email);
-    // "Book a meeting" appears only when the person gives a booking link
-    var booking = p.booking && /^https:\/\//.test(p.booking) ? esc(p.booking) : "";
+    // "Book a meeting" appears only when the person gives a booking link.
+    // Anything is accepted; "https://" is added when the link has no web address prefix, so it still opens.
+    var bk = String(p.booking || "").trim();
+    if (bk && !/^(https?:|mailto:|tel:)/i.test(bk)) bk = "https://" + bk.replace(/^\/+/, "");
+    var booking = bk ? esc(bk) : "";
     var t = F + "font-size:13px;line-height:22px;color:" + SLATE;
     var lab = F + "font-size:12px;line-height:22px;font-weight:700;color:" + INK + ";padding-right:8px";
     var link = 'style="color:' + SLATE + ';text-decoration:none"';
@@ -89,8 +92,13 @@
       '<!-- IMS TECH GLOBAL SIGNATURE: START -->\n' + build(p) + '\n<!-- IMS TECH GLOBAL SIGNATURE: END -->\n</body></html>\n';
   }
 
+  // Photo file name from the email. IMS addresses keep the short form (name.png);
+  // other addresses add the domain (name-gmail-com.png) so two people never share a file.
   function slugOf(email) {
-    return String(email || "").toLowerCase().split("@")[0].replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+    var e = String(email || "").trim().toLowerCase(), at = e.lastIndexOf("@");
+    var local = at >= 0 ? e.slice(0, at) : e, domain = at >= 0 ? e.slice(at + 1) : "";
+    var s = (domain === "imssystems.tech" || !domain) ? local : local + "-" + domain;
+    return s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
   }
 
   var api = { build: build, page: page, slugOf: slugOf, BASE: BASE, LIMIT: 8192 };

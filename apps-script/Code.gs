@@ -10,7 +10,6 @@
  *   ACCESS_CODE   the code you give colleagues together with the Studio link
  */
 
-var ALLOWED_DOMAIN = "@imssystems.tech";
 var MAX_BYTES = 400 * 1024; // a 232x232 PNG is ~30-100 KB
 
 function doPost(e) {
@@ -25,9 +24,7 @@ function doPost(e) {
     if (String(req.code || "").trim() !== code) return reply({ ok: false, error: "Wrong access code." });
 
     var email = String(req.email || "").trim().toLowerCase();
-    if (!/^[a-z0-9._%+-]+@imssystems\.tech$/.test(email)) {
-      return reply({ ok: false, error: "Please use your " + ALLOWED_DOMAIN + " email address." });
-    }
+    if (!email) return reply({ ok: false, error: "Please enter your email address." });
 
     var m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(String(req.photo || ""));
     if (!m) return reply({ ok: false, error: "Photo missing or not a PNG." });
@@ -38,7 +35,13 @@ function doPost(e) {
       return reply({ ok: false, error: "Photo is not a valid PNG." });
     }
 
-    var slug = email.split("@")[0].replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+    // Photo file name. IMS addresses keep the short form (name.png); other addresses add the
+    // domain (name-gmail-com.png) so two people never share a file. Same rule as slugOf in sig.js.
+    var at = email.lastIndexOf("@");
+    var local = at >= 0 ? email.slice(0, at) : email, domain = at >= 0 ? email.slice(at + 1) : "";
+    var slug = ((domain === "imssystems.tech" || !domain) ? local : local + "-" + domain)
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+    if (!slug) slug = "user-" + new Date().getTime();
     var path = "p/" + slug + ".png";
     var api = "https://api.github.com/repos/" + repo + "/contents/" + path;
     var headers = {

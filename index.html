@@ -196,7 +196,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
    <div class="field"><label for="f-phone">Mobile number</label>
     <input type="tel" id="f-phone" autocomplete="tel" placeholder="e.g. +44 0000 000000" maxlength="24"><div class="err" id="e-phone"></div></div>
    <div class="field"><label for="f-email">Work email</label>
-    <input type="email" id="f-email" autocomplete="email" placeholder="name@imssystems.tech" maxlength="80"><div class="err" id="e-email"></div></div>
+    <input type="text" inputmode="email" id="f-email" autocomplete="email" placeholder="name@imssystems.tech" maxlength="80"><div class="err" id="e-email"></div></div>
    <div class="field"><label for="f-book">Meeting booking link <small class="opt">(Optional)</small></label>
     <input type="url" id="f-book" placeholder="https://…" maxlength="300"><div class="err" id="e-book"></div>
     <p class="sub">Paste your link to show a "Book a meeting" button in your signature. No Bookings page? Leave it empty and the button won't appear. To get a link: open <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener">outlook.office.com/bookwithme</a> → Share → Copy link.</p></div>
@@ -275,7 +275,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <footer><div class="wrap"><span>iMS Signature Studio · IMS Tech Global</span><a href="https://www.imstechglobal.com/Privacy.dc.html" target="_blank" rel="noopener">Privacy notice</a></div></footer>
 <div class="draft" id="draftTag" hidden>Draft · uploads off</div>
 
-<script src="sig.js?v=3"></script>
+<script src="sig.js?v=4"></script>
 <script>
 {
 /* ---- Settings ---- */
@@ -390,8 +390,7 @@ function check() {
   if (val('f-title').length < 2) bad('f-title', 'Please enter your job title.');
   if (val('f-platform').length < 2) bad('f-platform', 'Please enter a platform, e.g. IMS Tech Global.');
   if ((val('f-phone').match(/\d/g) || []).length < 6) bad('f-phone', 'Please enter your mobile number.');
-  if (!/^[a-z0-9._%+-]+@imssystems\.tech$/i.test(val('f-email'))) bad('f-email', 'Please use your @imssystems.tech email address.');
-  if (val('f-book') && !/^https:\/\/\S+$/.test(val('f-book'))) bad('f-book', 'This should be a full link starting with https://');
+  if (!val('f-email')) bad('f-email', 'Please enter your email address.');
   if (!ok) (document.querySelector('.bad') || $('c-photo')).scrollIntoView({ block: 'center', behavior: 'smooth' });
   return ok;
 }
